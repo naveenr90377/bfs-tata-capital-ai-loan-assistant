@@ -1,0 +1,102 @@
+[
+  {
+    "customer_id": "CUST001",
+    "name": "Rahul Sharma",
+    "phone": "+919876543210",
+    "email": "rahul@example.com",
+    "city": "Mumbai",
+    "credit_score": 780,
+    "pre_approved_limit": 500000,
+    "salary": 80000
+  },
+  {
+    "customer_id": "CUST002",
+    "name": "Priya Patel",
+    "phone": "+919876543211",
+    "email": "priya@example.com",
+    "city": "Delhi",
+    "credit_score": 650,
+    "pre_approved_limit": 300000,
+    "salary": 50000
+  },
+  {
+    "customer_id": "CUST003",
+    "name": "Amit Kumar",
+    "phone": "+919876543212",
+    "email": "amit@example.com",
+    "city": "Bangalore",
+    "credit_score": 820,
+    "pre_approved_limit": 750000,
+    "salary": 120000
+  },
+  {
+    "customer_id": "CUST004",
+    "name": "Sneha Reddy",
+    "phone": "+919876543213",
+    "email": "sneha@example.com",
+    "city": "Hyderabad",
+    "credit_score": 710,
+    "pre_approved_limit": 400000,
+    "salary": 60000
+  },
+  {
+    "customer_id": "CUST005",
+    "name": "Vikram Singh",
+    "phone": "+919876543214",
+    "email": "vikram@example.com",
+    "city": "Chennai",
+    "credit_score": 690,
+    "pre_approved_limit": 250000,
+    "salary": 45000
+  },
+  {
+    "customer_id": "CUST006",
+    "name": "Neha Gupta",
+    "phone": "+919876543215",
+    "email": "neha@example.com",
+    "city": "Kolkata",
+    "credit_score": 760,
+    "pre_approved_limit": 600000,
+    "salary": 90000
+  },
+  {
+    "customer_id": "CUST007",
+    "name": "Rajesh Mehta",
+    "phone": "+919876543216",
+    "email": "rajesh@example.com",
+    "city": "Pune",
+    "credit_score": 800,
+    "pre_approved_limit": 700000,
+    "salary": 100000
+  },
+  {
+    "customer_id": "CUST008",
+    "name": "Anjali Desai",
+    "phone": "+919876543217",
+    "email": "anjali@example.com",
+    "city": "Ahmedabad",
+    "credit_score": 730,
+    "pre_approved_limit": 450000,
+    "salary": 70000
+  },
+  {
+    "customer_id": "CUST009",
+    "name": "Sanjay Verma",
+    "phone": "+919876543218",
+    "email": "sanjay@example.com",
+    "city": "Jaipur",
+    "credit_score": 680,
+    "pre_approved_limit": 300000,
+    "salary": 55000
+  },
+  {
+    "customer_id": "CUST010",
+    "name": "Meera Iyer",
+    "phone": "+919876543219",
+    "email": "meera@example.com",
+    "city": "Lucknow",
+    "credit_score": 850,
+    "pre_approved_limit": 1000000,
+    "salary": 150000
+  }
+]

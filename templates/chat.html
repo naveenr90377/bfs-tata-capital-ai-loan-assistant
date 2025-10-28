@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBFC - NBFC Loan Assistant</title>
+    <style>
+        :root {
+            --primary: #8a4fff;
+            --secondary: #4d2aff;
+            --dark: #0a0a12;
+            --light: #ffffff;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* Header */
+        .header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(138, 79, 255, 0.5);
+        }
+
+        .menu-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--light);
+        }
+
+        /* Main Content */
+        .main-content {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 600px;
+            z-index: 5;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(138, 79, 255, 0.7);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        /* Glowing Circle */
+        .glow-circle {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 30px auto;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(138, 79, 255, 0.1) 0%, rgba(77, 42, 255, 0.1) 100%);
+            filter: blur(20px);
+            animation: pulse 4s infinite ease-in-out;
+            transform-style: preserve-3d;
+            transform: rotateX(10deg);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(138, 79, 255, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(138, 79, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(138, 79, 255, 0); }
+        }
+
+        /* Get Started Button */
+        .get-started {
+            padding: 15px 30px;
+            border-radius: 30px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(138, 79, 255, 0.5);
+            font-size: 1.1rem;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(138, 79, 255, 0.5); }
+            to { box-shadow: 0 0 30px rgba(138, 79, 255, 0.8); }
+        }
+
+        .get-started:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(77, 42, 255, 0.7);
+        }
+
+        /* Chat Container (Hidden by default) */
+        .chat-container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(10, 10, 18, 0.7);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(138, 79, 255, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+            display: none;
+            margin-top: 30px;
+            transform-style: preserve-3d;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .chat-box {
+            height: 300px;
+            overflow-y: scroll;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(20, 20, 30, 0.5);
+            margin-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--dark);
+            transform: rotateX(5deg);
+            transform-style: preserve-3d;
+        }
+
+        .chat-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-box::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        .chat-box::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .message {
+            padding: 12px 18px;
+            border-radius: 18px;
+            margin-bottom: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+            animation: fadeIn 0.3s ease-in;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px) rotateY(-10deg); }
+            to { opacity: 1; transform: translateY(0) rotateY(0deg); }
+        }
+
+        .user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+            transform: rotateY(-5deg);
+        }
+
+        .bot {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            transform: rotateY(5deg);
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .input-area input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            border-radius: 25px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-area input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 10px rgba(138, 79, 255, 0.5);
+        }
+
+        .input-area button {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(138, 79, 255, 0.5);
+            white-space: nowrap;
+        }
+
+        .input-area button:hover {
+            background: var(--secondary);
+            box-shadow: 0 0 20px rgba(77, 42, 255, 0.7);
+        }
+
+        /* File Upload Section */
+        .file-upload-section {
+            display: none;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .file-upload-btn {
+            background: rgba(77, 42, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-btn:hover {
+            background: rgba(138, 79, 255, 0.5);
+            transform: scale(1.03);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-preview {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .sanction-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .sanction-link:hover {
+            background: var(--secondary);
+            transform: scale(1.05) rotateZ(5deg);
+        }
+
+        /* Typing Indicator */
+        .typing {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            margin: 0 3px;
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .main-content {
+                padding: 20px 10px;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .glow-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .chat-box {
+                height: 250px;
+            }
+
+            .input-area {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .input-area input {
+                min-width: auto;
+            }
+        }
+
+        /* 3D Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: drift 10s linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100px, 100px) rotate(360deg); }
+        }
+
+        .ring {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: rotate 20s linear infinite;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">Zeuu Tech</div>
+    <div class="menu-icon">☰</div>
+
+    <!-- 3D Background Particles & Rings -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Main Landing Page -->
+    <div class="main-content" id="landing-page">
+        <div class="logo">NBFC</div>
+        <div class="tagline">Innovating the Future, Today</div>
+        <div class="glow-circle"></div>
+        <button class="get-started" onclick="startChat()">Get Started</button>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container" id="chat-container">
+        <div id="chat-box" class="chat-box"></div>
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Type your message..." />
+            <button onclick="sendMessage()">Send</button>
+        </div>
+        <!-- File Upload Section -->
+        <div class="file-upload-section" id="file-upload-section">
+            <button class="file-upload-btn" onclick="document.getElementById('file-input').click()">
+                📎 Upload Salary Slip (PDF/Image)
+            </button>
+            <input type="file" id="file-input" class="file-input" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileSelect(event)">
+            <div class="file-preview" id="file-preview"></div>
+        </div>
+    </div>
+
+    <script>
+        // Generate particles and rings for background
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 10 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 20 + 5 + 's';
+                particlesContainer.appendChild(particle);
+            }
+
+            for (let i = 0; i < 5; i++) {
+                const ring = document.createElement('div');
+                ring.className = 'ring';
+                ring.style.left = Math.random() * 80 + 10 + '%';
+                ring.style.top = Math.random() * 80 + 10 + '%';
+                ring.style.animationDuration = Math.random() * 30 + 10 + 's';
+                particlesContainer.appendChild(ring);
+            }
+        }
+
+        // Start chat (hide landing, show chat) — FIXED TO RESET SESSION
+        function startChat() {
+            // ✅ FORCE NEW SESSION EVERY TIME
+            const newSessionId = Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('sessionId', newSessionId);
+            
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('chat-container').style.display = 'block';
+            document.getElementById('user-input').focus();
+            
+            // ✅ CLEAR CHAT BOX
+            document.getElementById('chat-box').innerHTML = '';
+            
+            addMessage("Hi! I'm your NBFC Loan Assistant. 😊 To get started, could you please share your registered mobile number?", 'bot');
+        }
+
+        // Session ID (will be overridden by startChat)
+        let sessionId = localStorage.getItem('sessionId') || Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('sessionId', sessionId);
+
+        const chatBox = document.getElementById('chat-box');
+        const fileUploadSection = document.getElementById('file-upload-section');
+        const filePreview = document.getElementById('file-preview');
+        let isTyping = false;
+        let awaitingUpload = false;
+
+        function addMessage(text, sender) {
+            if (isTyping) {
+                removeTypingIndicator();
+            }
+
+            const div = document.createElement('div');
+            div.className = `message ${sender}`;
+            div.innerHTML = text.replace(/\n/g, '<br>');
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Show upload section ONLY when bot asks for salary slip
+            if (text.toLowerCase().includes("upload") && 
+                text.toLowerCase().includes("salary slip")) {
+                awaitingUpload = true;
+                fileUploadSection.style.display = 'block';
+            } else {
+                awaitingUpload = false;
+                fileUploadSection.style.display = 'none';
+                filePreview.textContent = '';
+            }
+        }
+
+        function showTypingIndicator() {
+            const div = document.createElement('div');
+            div.className = 'typing';
+            div.id = 'typing-indicator';
+            div.innerHTML = `
+                <span>AI is thinking</span>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            `;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            isTyping = true;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+                isTyping = false;
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('user-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            addMessage(msg, 'user');
+            input.value = '';
+
+            // Hide upload section if user types
+            if (awaitingUpload) {
+                awaitingUpload = false;
+                fileUploadSection.style.display = 'none';
+                filePreview.textContent = '';
+            }
+
+            showTypingIndicator();
+
+            try {
+                const res = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        message: msg
+                    })
+                });
+                const data = await res.json();
+                
+                removeTypingIndicator();
+                addMessage(data.reply, 'bot');
+
+                if (data.sanction_letter) {
+                    const link = document.createElement('a');
+                    link.href = data.sanction_letter;
+                    link.target = '_blank';
+                    link.className = 'sanction-link';
+                    link.textContent = '📄 Download Sanction Letter';
+                    chatBox.appendChild(link);
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }
+            } catch (error) {
+                removeTypingIndicator();
+                addMessage("Oops! Something went wrong. Please try again.", 'bot');
+            }
+        }
+
+        // Handle file selection
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const validTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+                if (validTypes.includes(file.type)) {
+                    filePreview.textContent = `✅ Selected: ${file.name}`;
+                    
+                    // Simulate upload by sending "upload" message
+                    addMessage(`📎 Uploading ${file.name}...`, 'user');
+                    fileUploadSection.style.display = 'none';
+                    filePreview.textContent = '';
+                    
+                    // Send "upload" to trigger backend logic
+                    fetch('/chat', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ session_id: sessionId, message: "upload" })
+                    }).then(res => res.json())
+                      .then(data => {
+                          addMessage(data.reply, 'bot');
+                          if (data.sanction_letter) {
+                              const link = document.createElement('a');
+                              link.href = data.sanction_letter;
+                              link.target = '_blank';
+                              link.className = 'sanction-link';
+                              link.textContent = '📄 Download Sanction Letter';
+                              chatBox.appendChild(link);
+                          }
+                      });
+                } else {
+                    filePreview.textContent = '❌ Please select PDF, JPG, or PNG';
+                }
+            }
+        }
+
+        // Initialize
+        window.onload = createParticles;
+    </script>
+</body>
+</html>
